@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year da Rishi ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Outfit', system-ui, sans-serif;
+      color: #f8fafc;
+      text-align: center;
+      background: #060414;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Full Galaxy Photo Background */
+    .galaxy-photo-bg {
+      position: fixed;
+      inset: 0;
+      background: url("galaxy.jpg.jpeg") center / cover no-repeat fixed;
+      z-index: -3;
+      pointer-events: none;
+    }
+    .galaxy-tint {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(168, 85, 247, 0.22), transparent 52%),
+        linear-gradient(180deg, rgba(8, 5, 24, 0.46), rgba(6, 4, 18, 0.72));
+      z-index: -2;
+      pointer-events: none;
+    }
+    #starCanvas, #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #starCanvas { z-index: -1; }
+    #fxCanvas { z-index: 95; }
+
+    /* Built-in SVG Gramophone Music Player */
+    .gramo-wrap {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 98;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .gramo-btn {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      padding: 0;
+      border: 1.5px solid rgba(245, 215, 140, 0.75);
+      background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(12px);
+      overflow: visible;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+    .gramo-svg {
+      display: block;
+      margin: auto;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .gramo-btn.playing .gramo-svg {
+      animation: gramoPulse 1.5s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 12px rgba(245, 215, 140, 0.8));
+    }
+    @keyframes gramoPulse {
+      from { transform: rotate(-6deg) scale(1); }
+      to { transform: rotate(7deg) scale(1.07); }
+    }
+    .note-fly {
+      position: absolute;
+      top: -6px;
+      left: 6px;
+      font-size: 16px;
+      color: #f6e2a6;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .gramo-btn.playing .note-fly:nth-child(2) { animation: noteUp 1.8s ease-out infinite; }
+    .gramo-btn.playing .note-fly:nth-child(3) { animation: noteUp 1.8s ease-out infinite 0.6s; left: 26px; }
+    .gramo-btn.playing .note-fly:nth-child(4) { animation: noteUp 1.8s ease-out infinite 1.2s; left: 45px; }
+    @keyframes noteUp {
+      0% { opacity: 0; transform: translateY(8px) scale(0.8); }
+      30% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-34px) scale(1.2); }
+    }
+    .gramo-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #f6e2a6;
+      background: rgba(15, 23, 42, 0.78);
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    /* Subtle Classy Champagne/Gold Glitter */
+    .glitter {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      background: linear-gradient(115deg, #d8be82 0%, #fff6df 35%, #e5c687 55%, #fff9eb 75%, #c9ab6b 100%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: softGlitter 6s ease-in-out infinite;
+      filter: drop-shadow(0 0 8px rgba(235, 205, 138, 0.22));
+    }
+    .script {
+      font-family: 'Great Vibes', Georgia, serif;
+      background: linear-gradient(110deg, #e7cfa0 0%, #ffffff 48%, #d7b97c 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: softGlitter 7s ease-in-out infinite;
+      filter: drop-shadow(0 0 10px rgba(255, 245, 220, 0.22));
+    }
+    @keyframes softGlitter {
+      0% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+      100% { background-position: 0% center; }
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 66px 16px 96px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      min-height: 430px;
+      display: flex;
+      align-items: center;
+      padding: 32px 22px;
+      background: url("rishi.jpg.jpeg") center / cover no-repeat;
+      border: 1px solid rgba(245, 215, 140, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .hero-glass {
+      position: relative;
+      z-index: 2;
+      max-width: 440px;
+      text-align: left;
+      padding: 24px;
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .hero-glass h1 { margin: 6px 0 10px; line-height: 1.08; font-size: clamp(1.9rem, 5vw, 2.8rem); }
+    .hero-glass h1 .script { display: block; font-size: clamp(2.8rem, 7vw, 4rem); }
+    .eagle {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      z-index: 3;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(245, 215, 140, 0.65);
+      animation: eagleBob 3s ease-in-out infinite;
+      cursor: pointer;
+    }
+    @keyframes eagleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Glassy Cards */
+    .glass-card {
+      position: relative;
+      overflow: hidden;
+      margin: 26px 0;
+      padding: 26px 20px;
+      border-radius: 24px;
+      background: rgba(18, 24, 54, 0.42);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ebd096;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h2 { margin: 4px 0 10px; font-size: clamp(1.45rem, 4vw, 2.1rem); }
+    .text-box {
+      margin: 12px auto 0;
+      max-width: 660px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f8fafc;
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(135deg, #ebd096, #c69c53);
+      color: #090d16;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Interactive Photo Patches */
+    .tilt {
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+    .tilt.move-on { box-shadow: 0 18px 36px rgba(198, 156, 83, 0.35); }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .grid-3 img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.26);
+      display: block;
+    }
+    .photo {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.26);
+      display: block;
+      margin: 14px auto;
+    }
+
+    /* Custom Galaxy Note */
+    .galaxy-note {
+      position: relative;
+      margin: 30px 0;
+      padding: 32px 24px;
+      border-radius: 26px;
+      text-align: left;
+      background: linear-gradient(145deg, rgba(124, 92, 214, 0.24), rgba(15, 23, 42, 0.66), rgba(99, 102, 241, 0.18));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(235, 208, 150, 0.42);
+      box-shadow: 0 0 36px rgba(124, 92, 214, 0.22);
+    }
+    .galaxy-note h3 {
+      margin: 6px 0 12px;
+      font-size: 2.3rem;
+      font-family: 'Great Vibes', Georgia, serif;
+      color: #f6e2a6;
+    }
+    .galaxy-note p { line-height: 1.85; margin: 0 0 12px; color: #f1f5f9; }
+
+    /* Video Section (After Note, Before Us) */
+    .video-card {
+      position: relative;
+      overflow: hidden;
+      margin: 30px 0;
+      padding: 28px 20px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.72), rgba(76, 29, 149, 0.28));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 215, 140, 0.42);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+    }
+    .moment-video {
+      width: 100%;
+      max-height: 440px;
+      border-radius: 18px;
+      border: 1px solid rgba(245, 215, 140, 0.35);
+      background: #04030c;
+      display: block;
+      margin: 14px auto 0;
+    }
+    .video-hint {
+      font-size: 12px;
+      color: #ebd096;
+      margin-top: 10px;
+      opacity: 0.9;
+    }
+
+    /* Us Section: Same photo as background only */
+    .us-section {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      margin-top: 30px;
+      border: 1px solid rgba(245, 215, 140, 0.3);
+      background: url("us.jpg.jpeg") center / cover no-repeat;
+    }
+    .us-glass {
+      padding: 48px 22px;
+      background: rgba(10, 14, 34, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .mango-line {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #f6e2a6;
+      margin-top: 14px;
+    }
+    .final-heading {
+      margin: 14px 0 6px;
+      font-size: clamp(2.1rem, 6vw, 3.4rem);
+      line-height: 1.08;
+    }
+    .final-heading .script { display: block; font-size: clamp(3rem, 8vw, 4.6rem); }
+    .love-siraj {
+      font-family: 'Great Vibes', Georgia, serif;
+      font-size: 2.3rem;
+      color: #f6e2a6;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="galaxy-photo-bg"></div>
+  <div class="galaxy-tint"></div>
+  <canvas id="starCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Built-in SVG Gramophone Music Player -->
+  <div class="gramo-wrap">
+    <button class="gramo-btn" id="gramoBtn" aria-label="Toggle Music">
+      <svg class="gramo-svg" viewBox="0 0 100 100" width="54" height="54" aria-hidden="true">
+        <rect x="18" y="64" width="64" height="22" rx="5" fill="#5c2d16" stroke="#ebd096" stroke-width="2.5"/>
+        <circle cx="50" cy="63" r="14" fill="#111827" stroke="#d8be82" stroke-width="2"/>
+        <circle cx="50" cy="63" r="4" fill="#fff6df"/>
+        <path d="M52 61 L74 34 L82 40" fill="none" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M54 54 C46 32, 58 12, 84 14 C86 30, 74 44, 58 46 Z" fill="#c69c53" stroke="#fff6df" stroke-width="2"/>
+      </svg>
+      <span class="note-fly">♪</span>
+      <span class="note-fly">♫</span>
+      <span class="note-fly">♬</span>
+    </button>
+    <span class="gramo-tag" id="gramoStatus">Tap for Music</span>
+  </div>
+  <audio id="bgMusic" src="music.mp4" loop preload="auto"></audio>
+
+  <main id="top" class="wrap">
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="hero-glass">
+        <span class="tag">✦ NEW YEAR WISHES</span>
+        <h1>
+          <span class="glitter">Happy New Year da</span>
+          <span class="script">Rishikesh</span>
+        </h1>
+        <p class="text-box">May all the weight and hardships you’ve carried over the years end right here with this chapter. As we step into this year, I pray that only pure happiness and gentle blessings find their way to you. You’ve done so much for so many people without ever expecting anything in return, yet too often your efforts went unnoticed or brushed aside as if they were nothing. No more of that. May every small thing you do be seen, valued, and appreciated, and may people understand you clearly—without friction, without misunderstanding. I pray that you become someone everyone loves, and above all, someone you truly love being—exacting the person you dream of becoming, and loved by the world for who you really are. Start this year with a full heart, stay happy, and do the things your soul actually wants. I trust that no one will betray you or break your peace, and that you’ll keep living on your own terms. Happy New Yearaa💙.</p>
+        <a class="btn" href="#resolution">Make a New Year Resolution →</a>
+      </div>
+      <div class="eagle" id="eagleBtn" title="Eagle">🦅</div>
+    </section>
+
+    <!-- 2. New Year Resolution & Crackers -->
+    <section id="resolution" class="glass-card">
+      <span class="tag">RESOLUTION &amp; CRACKERS</span>
+      <h2 class="glitter">Make a New Year Resolution 🎆</h2>
+      <p class="text-box">Tap to burst every old burden and ignite a joyful 2027</p>
+      <button class="btn" id="crackerBtn">🧨 Burst Crackers</button>
+    </section>
+
+    <!-- 3. Movies (3 Photos) -->
+    <section class="glass-card">
+      <span class="tag">MOVIES</span>
+      <h2 class="glitter">Movies Memories</h2>
+      <div class="grid-3">
+        <img class="tilt" src="movie1.jpg.jpeg" alt="Movie 1" onerror="this.style.display='none'" />
+        <img class="tilt" src="movie2.jpg.jpeg" alt="Movie 2" onerror="this.style.display='none'" />
+        <img class="tilt" src="movie3.jpg.jpeg" alt="Movie 3" onerror="this.style.display='none'" />
+      </div>
+      <p class="text-box">Intha movies-ku lam enna kootittu poga nee evlo paadu patta nu enakku nalla theriyum—enna maari oru aala veettu vaasal-a thaandi veliya kondu varathu avlo easy illa. Naan evlo thaan 'varala, apram' nu sonnalum, nee kovathula 'poda' nu pogama, andha rendu padathukkum unnaala mattumthaan naan veliya vanthen. Namma first time sernthu pona antha padathukku nee pala kashtangal anubavichu, ellathayum samalichu thaan enna izhuthu kondu vanthe; kadaisiyila rendumey oru alavukku nallapadiya mudinjathu periya vishayamthaan. Munna nee etho Demons maari onnu paathatha sonna la, unakku athu first illa naalum paravalla—aana naan modha modha veetta vittu thaniya vanthu paatha padame ithuthaan, en life-la marakkave maatten. Varala nu irukkura oruthanukku yaarum ipdi panna maattanga; athukku lam romba thanks. Inime naan appadi irukka maatten nu namburen—intha memories ellathayum serthu, varum 2027-layum namma ipdiye neraya padangalukku povom, pudhu screens-la pudhu kathaigalaiyum sernthu paapom nu namburen da Roshikesh🌹</p>
+    </section>
+
+    <!-- 4. Park -->
+    <section class="glass-card">
+      <span class="tag">PARK</span>
+      <h2 class="glitter">Park Vibes</h2>
+      <img class="photo tilt" src="park.jpg.jpeg" alt="Park" onerror="this.style.display='none'" />
+      <p class="text-box">Namma park-ku ponathu thaan, veetla yaarukkum theriyama secret-a sneak panni, thaniya veliya pona first place nu nenaikkiren—naan en veetla sollaama thaan vanthen, aana nee sollittu thaan vandha nu nenaikkiren, edho onnu sernthu poittom. Anga orutharukkoruthar maathi maathi photo eduthukittathu, phone-a maathi vaangi group-a click pannathu, time ponathe theriyama full-a enjoy panni sirichathu—ellaame semma jolly-a irunthuchu. Atha mudichittu appadiye Mandi saappida ponathu antha day-va innum perfect aakkiduchu. Namma antha edathukku pona apram thaan namma class-e varisaiya poga aarambichathu—photo edukkuraen, post poduraen nu namma thaan modhalla /Dp vachom, apram ellarum atha follow pannaanga. Unmaiyana sollaponum na, naan veetta vittu veliya varathukke vandhurukka maatten; appayum neethaan enna kootittu pona, athukku romba thanks.
+​Mandi mudichittu namma rendu perum apram thaniya bus-la ponathu, market-la poi anga ukkaarnthu wait pannathu, juice vaangi kudichittu bus vanthathu, apram vantha government bus-la odi poi erunathu—ithellam unakkum nalla memories sa irukkum nu namburen. Life epdi maari ponaalum, intha memories-a marakka maattom—ethana varusham aanalum, namma eppovum ipdiye jolly-avum, santhoshamaa,onnaa  onnaavey iruppom nu namburen🙂.</p>
+    </section>
+
+    <!-- 5. Moracity -->
+    <section class="glass-card">
+      <span class="tag">MORACITY</span>
+      <h2 class="glitter">Moracity Outing</h2>
+      <img class="photo tilt" src="moracity.jpg.jpeg" alt="Moracity" onerror="this.style.display='none'" />
+      <p class="text-box">Namma Morai City trip oru full koothu-thaan—ethuvume plan pannaama nadantha climax-oda. First time veetla solli pona feel, second time yaarukkum theriyama veliya pona thrill, ellame anga thaan first-a start aachu. School-la irunthu pona first time nalla smooth-a mudinjathu; ellarum onna pona idam na athu Morai City thaan. Second time semma jolly-a start aagi, ending-la eppadi mudinjathu nu unakkum theriyum, enakku theriyum—pasumarathaani pola mandaila pathinjiruchu, evlo twist irunthaalum oru paadangala kuduthuttu pochu.
+​Antha second round mudinjittu vantha night—appave school vaasalla oru photo edukkalama nu thonuchu, aana attach panna antha photo ippo illa, vera vazhi illa. Padathula hero's enna panrathu nu theriyama night ukkaarnthu iruppaangala, athe maari irunthom. Appayum naan ethuvume pannala; neethaan ellame pesi, unga veetla thittu vaangi, kovappattalum yena  romba thittama, kadaisila ennayum veettula vanthu vittuttu pona. Just thanks nu mudikkiratha nu theriyala,  adha na marakkave maatten. Ithu just trailer thaan; Morai City develop aagi varra periya theme parks-kkum namma  sernthu povom nu namburen 😊.</p>
+    </section>
+
+    <!-- 6. School -->
+    <section class="glass-card">
+      <span class="tag">SCHOOL</span>
+      <h2 class="glitter">School Days</h2>
+      <img class="photo tilt" src="school.jpg.jpeg" alt="School" onerror="this.style.display='none'" />
+      <p class="text-box">Ithuthaan namma katha ellam start aana edam 8th std-la aarambichu, paathiyila break aagi, naduvula rendu varusham gap eduthu marubadiyum 11th-la vanthu join aachu Ithanai varusham sernthu padichom, aana thedi paatha oru nalla photo kooda nammaltta illa. Oru photo-la nee class ellam irukkeenga, aana naan illa. Kadaisila thedi kandupidichu paatha, school-la eduthathula neeyum naanum onna irukkura ore photo ithuthaan. Athanala thaan intha photo-va inga vachirukken.
+​Inime marubadiyum ithe maari class-la ukkarnthu padippoma nu ketta, chance-e illa. Innum rendu maasam kooda illa, athulayum oru maasam thaan school-ku varuvom. 12 varusham padichom, aana last year ipdi mudiyum nu namma oru idea-vum illama, dhinam etho panni pesi naala ottittu irukkom. Evlo sandai pottu pesama irunthaalum, kadaisila veettuku pogumpothu rendu perum onna thaan povom. Aana school mudinja apram athulam nadakumana  theriyala .
+​Aana onnu confirm: namma perusanaalum sandai kandippa varum. Namma antha maariyana aatkal than Konja naal thittittu sandai pottutu irunthaalum, school-la eppadi  sandai la pootu tu pesama iruthu marubadiyum pesunomo, athe maari life-layum yenna perachana, karuthu verupadu, sanda vanthalum pesama irukka maattom nu namburen❤️.</p>
+    </section>
+
+    <!-- 7. Custom Galaxy Note -->
+    <article class="galaxy-note">
+      <span class="tag">GALAXY NOTE</span>
+      <h3>Dear Rishikesh,</h3>
+      <p>The 2026 we walked through together felt like a full-blown roller-coaster ride. The good days, the messy days—we felt all of it side by side. We shared half our lives and kept the rest locked up; we fought hard, then quietly made peace and stood back up. Through every high and low, we faced it together. So I pulled little fragments from the memories we built along the way and stitched this together for you—a small gift, da maanga payale.
+​Honestly, if you ask me whether someone like me even deserves to be kept as a friend—or if anyone would actually stay—I don’t have an answer. I can be impossible to hold onto. I’m the kind of guy who shuts down, says nothing when asked, does nothing in the moment, and expects the world without lifting a finger. I draw lines and demand things I’m not always sure I can give back; if the same mirror is held up to me, I can’t even stomach it. That’s the flawed version of me. Yet all year long, through every clash, every argument, every mistake I threw at you, you swallowed the storm and stayed. Thank you for enduring all of it up to this exact second.
+​I don’t even know what’s possessing me sitting here for days, stitching lines together in the dark, second-guessing every word, praying the final cut won’t fall apart. Maybe it’s just the classic ‘even after everything, we’re still here’ movie line—the truth that real loyalty isn't tested when things are easy, it's tested when one of us is a wreck. I’m doing all of this for one hope: that when you see it stepping into the new year, it lights up a real smile. I know I’ll trip again; I know I’ll mess up. Others might close the door and never grant a second clock, but I still believe you’ll give me the time to change—and I swear on whatever faith you have left in me, I’ll guard it                ❤️‍🩹
+🤌.</p>
+    </article>
+
+    <!-- 8. Special Video Section (Pause BG Music -> Play Video -> Resume BG Music) -->
+    <section id="videoMoment" class="video-card">
+      <span class="tag">✦ SPECIAL REEL • 2027</span>
+      <h2 class="glitter">Your Smile With Family</h2>
+      <p class="text-box">A devastatingly gorgeous smile—shy, caught off guard, and laughing like nothing else existed.</p>
+      <video id="momentVideo" class="moment-video" src="moment.mp4" controls playsinline preload="metadata"></video>
+      <div class="video-hint">Naan nijamaave itha video-va naan venumnu reel-a podala da. Intha laptop eppadi hang aagum, ethana tabs (Instagram, WhatsApp, innum neraya) vachiruppen nu unakkum theriyum; antha confusion-la thaan takkunu etho aagiduchu. Nijamaave sorry. Un permission kekkama record pannathe thappu thaan; athukku munnadiye oru kevalamana vishayathula maatti, ippo ipdi aagurathu enakke romba asingamavum kuuchamavum irukku. Naan ipdi thaan da  ethavathu panni kadaisiyila ipdi aayidum—rommba rommba sorry , inime ipdi panna maatten, really sorry da.
+​Irunthalum,  itha naa yen  record pannen na antha clip-la nee vizhunthum sirichaye, athe maari 2026-oda kashtangalaiyum maranthu, 2027-a thaandi, 2028-la unakku enna achieve pannanum nu irukko athaiyum achieve panni, nee santhoshama sirichittu jolly-a irukkanum nu eppavume dua seiren . Naan eppavume dua panrappo unna vittuttu pannathu illa; eppavum unakkum athula idam irukkum. You are always in my dua🤍...</div>
+    </section>
+
+    <!-- 9. Us Section + Final -->
+    <section id="finale" class="us-section">
+      <div class="us-glass">
+        <span class="tag">US • 2027</span>
+        <p class="text-box">Kadaisiya ithellam senju paakkumpothu, type pannumpothu oru maari thaan irukku—'Ennada oru aalukkaaga ivlo panroma?' nu. Aanaalum ukkaarnthu panren. Namma padathukku ponatha irukkattum, park-ku ponatha irukkattum, Morai City poittu vantha antha night-a en vaazhnaal-la marakkave mudiyathu. Padathula lam varum paathirukkiya—enna panrathu nu theriyama night-la ukkaarnthu iruppaanga, athe maari namma ukkaarnthu irunthom. Appo kooda naan ethuvume pannala; neethaan paraparappa ellathayum panni, kadaisila ennayum veettukku kootittu vanthu vitta.
+​Naan neraya edathula venumne thappu pannuven, ethaiyum ketka maatten; aana neethaan modhalla vanthu pesuva. Athu enna convince pannumpothu, 'Namma enna da ivlo panrom? Udane oruthan vanthu pesuraane' nu nenaichu naanum appadi irukka koodathu nu maara aarambichen. Namma eppadi nadanthukuromo, athukku etha maari thaan mathavangalum namakitta nadanthuppaanga.
+​Sari, naan etho olarittu irukken. Itha padikkumpothu 'Enna da ivan ipdi pesuraan?' nu kooda irukkalam. Aana appadi ethuvum illa—just oru nalla sagotharana, oru nalla brother-a mattume itha ellathayum panren, atha thavira vera onnum illa. Inga naan yen keezha Soda Putti nu potu mudikkiren na, en peraana Siraj-a thavari maathi nee modha modha potta per ithuthaan—antha oru chinna twist-oda thaan itha mudikkiren. 2026-ku wish panna aarambikkurathukku munnaadiye innum ennaennavo solla irukku anna, aana innum evlo naal irukkuthu nu paathukkalam—athellam onnonna appuram solren, onnu irukku onnonna nerlaye solren.
+​Intha 2026-a namma onna wish panni aarambichom, nyabagam irukka? Athe maari intha varushathaiyum onna mudichittu, 2027-layum onna kaal eduthu vaikkirom—nalla nanbargala, nalla thozhargala. Vara varushangal-la enna vena nadakkalam, yaarukku theriyum? Aana eppovum ithe maari oru nalla friends-a iruppom nu namburen🤓🤍
+​Avlothaan.
+Signing off,
+Soda Putti.</p>
+        <div class="mango-line">Happy New Year da மாங்கா பயலே 😁</div>
+        <div class="final-heading">
+          <span class="glitter">Happy New Year da</span>
+          <span class="script">Rishi</span>
+        </div>
+        <div class="love-siraj">With love of Siraj</div>
+        <a class="btn" href="#top">↻ Replay</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const gramoBtn = document.getElementById('gramoBtn');
+    const gramoStatus = document.getElementById('gramoStatus');
+    const bgMusic = document.getElementById('bgMusic');
+    const momentVideo = document.getElementById('momentVideo');
+
+    let userWantsBgMusic = false;
+    let pausedForVideo = false;
+
+    function syncGramoUI(isPlaying, label) {
+      gramoBtn.classList.toggle('playing', isPlaying);
+      gramoStatus.textContent = label;
+    }
+
+    function playBgMusic() {
+      return bgMusic.play().then(() => {
+        syncGramoUI(true, 'Playing ♪');
+      }).catch(() => {
+        syncGramoUI(false, 'Tap for Music');
+      });
+    }
+
+    gramoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!userWantsBgMusic) {
+        userWantsBgMusic = true;
+        pausedForVideo = false;
+        if (!momentVideo.paused) {
+          momentVideo.pause();
+        }
+        playBgMusic();
+      } else {
+        userWantsBgMusic = false;
+        pausedForVideo = false;
+        bgMusic.pause();
+        syncGramoUI(false, 'Music Off');
+      }
+    });
+
+    // When user plays video manually, pause background music
+    momentVideo.addEventListener('play', () => {
+      if (!bgMusic.paused) {
+        pausedForVideo = true;
+        bgMusic.pause();
+        syncGramoUI(false, 'Paused for Video');
+      }
+    });
+
+    // Auto-switch on scroll into / out of video section
+    const videoSection = document.getElementById('videoMoment');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+          if (!bgMusic.paused) {
+            pausedForVideo = true;
+            bgMusic.pause();
+            syncGramoUI(false, 'Paused for Video');
+          }
+          momentVideo.muted = false;
+          momentVideo.play().catch(() => {
+            // Browser autoplay with sound blocked until user taps once
+            syncGramoUI(false, 'Tap Video');
+          });
+        } else {
+          if (!momentVideo.paused) {
+            momentVideo.pause();
+          }
+          if (userWantsBgMusic && pausedForVideo) {
+            pausedForVideo = false;
+            playBgMusic();
+          }
+        }
+      });
+    }, { threshold: [0, 0.55] });
+
+    observer.observe(videoSection);
+
+    // 3D touch/hover movement on photo patches
+    document.querySelectorAll('.tilt').forEach((el) => {
+      function move(x, y) {
+        const r = el.getBoundingClientRect();
+        const dx = (x - r.left) / r.width - 0.5;
+        const dy = (y - r.top) / r.height - 0.5;
+        el.classList.add('move-on');
+        el.style.transform = `perspective(700px) rotateX(${(-dy * 14).toFixed(1)}deg) rotateY(${(dx * 14).toFixed(1)}deg) scale(1.04)`;
+      }
+      function reset() {
+        el.classList.remove('move-on');
+        el.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) scale(1)';
+      }
+      el.addEventListener('pointermove', (e) => move(e.clientX, e.clientY));
+      el.addEventListener('pointerdown', (e) => move(e.clientX, e.clientY));
+      el.addEventListener('pointerleave', reset);
+      el.addEventListener('pointerup', reset);
+    });
+
+    // Stars & Crackers FX
+    const sc = document.getElementById('starCanvas');
+    const sctx = sc.getContext('2d');
+    const fx = document.getElementById('fxCanvas');
+    const fctx = fx.getContext('2d');
+    let stars = [];
+    const sparks = [];
+
+    function resize() {
+      sc.width = fx.width = window.innerWidth;
+      sc.height = fx.height = window.innerHeight;
+      stars = Array.from({ length: 130 }, () => ({
+        x: Math.random() * sc.width,
+        y: Math.random() * sc.height,
+        r: Math.random() * 1.8 + 0.4,
+        v: Math.random() * 0.35 + 0.1
+      }));
+    }
+    function burst(cx, cy) {
+      const palette = ['#fff6df', '#ebd096', '#c084fc', '#7dd3fc', '#f9a8d4'];
+      for (let i = 0; i < 70; i++) {
+        const a = (Math.PI * 2 * i) / 70 + Math.random() * 0.25;
+        const sp = Math.random() * 5.5 + 1.5;
+        sparks.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, color: palette[i % palette.length] });
+      }
+    }
+    document.getElementById('crackerBtn').addEventListener('click', () => {
+      const w = fx.width, h = fx.height;
+      burst(w * 0.25, h * 0.35);
+      burst(w * 0.75, h * 0.3);
+      burst(w * 0.5, h * 0.45);
+    });
+    document.getElementById('eagleBtn').addEventListener('click', (e) => burst(e.clientX, e.clientY));
+
+    function loop() {
+      sctx.clearRect(0, 0, sc.width, sc.height);
+      sctx.fillStyle = 'rgba(255,255,255,0.88)';
+      stars.forEach((st) => {
+        st.y += st.v;
+        if (st.y > sc.height) { st.y = 0; st.x = Math.random() * sc.width; }
+        sctx.beginPath(); sctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); sctx.fill();
+      });
+      fctx.clearRect(0, 0, fx.width, fx.height);
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.life -= 0.017;
+        if (p.life <= 0) { sparks.splice(i, 1); continue; }
+        fctx.globalAlpha = Math.max(0, p.life);
+        fctx.fillStyle = p.color;
+        fctx.beginPath(); fctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2); fctx.fill();
+      }
+      fctx.globalAlpha = 1;
+      requestAnimationFrame(loop);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    loop();
+  </script>
+</body>
+</html>
