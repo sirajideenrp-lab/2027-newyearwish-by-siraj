@@ -641,52 +641,6 @@ Soda Putti.</p>
     window.addEventListener('resize', resize);
     resize();
     loop();
-  <script>
-(() => {
-  const audioEl = document.getElementById('bgMusic');
-  const videoEl = document.getElementById('momentVideo');
-
-  const audioCandidates = [
-    'the%20night%20we%20met.mp4',
-    'the night we met.mp4',
-    'music.mp4',
-    'music.mp3'
-  ];
-
-  const videoCandidates = [
-    'moment.mp4.mp4',
-    'moment.mp4'
-  ];
-
-  function bindFallback(media, candidates) {
-    if (!media) return;
-    let idx = 0;
-
-    function apply(i) {
-      if (i >= candidates.length) return;
-      const nextSrc = candidates[i];
-      if (media.getAttribute('src') !== nextSrc) {
-        media.setAttribute('src', nextSrc);
-        media.load();
-      }
-    }
-
-    media.addEventListener('error', () => {
-      idx += 1;
-      if (idx < candidates.length) {
-        apply(idx);
-      }
-    });
-
-    const current = media.getAttribute('src');
-    if (!current || current === 'music.mp4' || current === 'music.mp3') {
-      apply(0);
-    }
-  }
-
-  bindFallback(audioEl, audioCandidates);
-  bindFallback(videoEl, videoCandidates);
-})();
 </script>
 </body>
 </html>
